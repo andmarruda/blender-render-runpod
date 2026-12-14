@@ -1,4 +1,4 @@
-# blender-runpod-serverless (pt-BR)
+# blender-render-runpod (pt-BR)
 
 Renderiza cenas `.blend` em MP4 na GPU pelo **RunPod Serverless** e envia o vídeo para o **Cloudflare R2**.
 

@@ -1,4 +1,4 @@
-# blender-runpod-serverless
+# blender-render-runpod
 
 GPU rendering of Blender `.blend` scenes to MP4 on **RunPod Serverless**, with output uploaded to **Cloudflare R2** (or any S3-compatible storage).
 
@@ -70,8 +70,8 @@ If `gpu_renderer` contains `llvmpipe`/`Mesa`, EEVEE ran on CPU and `aviso` expla
 
 1. Build and push the image (or use the CI below):
    ```bash
-   docker build -t <user>/blender-runpod-serverless:latest .
-   docker push <user>/blender-runpod-serverless:latest
+   docker build -t <user>/blender-render-runpod:latest .
+   docker push <user>/blender-render-runpod:latest
    ```
 2. Create a RunPod Serverless endpoint with that image on an NVIDIA GPU.
 3. Endpoint environment / secrets:
