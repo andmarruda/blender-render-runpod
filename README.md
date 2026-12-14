@@ -90,7 +90,7 @@ The image sets `NVIDIA_DRIVER_CAPABILITIES=all` (so the `graphics` capability is
 
 ## CI
 
-`.github/workflows/docker.yml` builds and pushes to Docker Hub on `v*` tags. Add repo secrets `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN`, then `git tag v0.1.0 && git push --tags`.
+`.github/workflows/docker.yml` builds and pushes to Docker Hub on `v*` tags. Docker Hub user is `andmarruda`. Add repo secrets `DOCKERHUB_TOKEN` (Docker Hub access token, Read & Write) and `DOCKERHUB_REPOSITORY` (e.g. `blender-render-runpod` or `andmarruda/blender-render-runpod`), then `git tag v0.1.0 && git push --tags`.
 
 ## License
 
