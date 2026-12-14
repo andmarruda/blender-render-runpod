@@ -13,9 +13,20 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 RUN pip3 install --no-cache-dir --break-system-packages runpod boto3 requests
 
-RUN mkdir -p /opt/blender && \
-    curl -fL https://download.blender.org/release/Blender5.3/blender-5.3.0-linux-x64.tar.xz \
-    | tar -xJ -C /opt/blender --strip-components=1 && \
+# Baixa do site oficial; se ele recusar (ex.: 403 em IPs de CI), usa os espelhos oficiais listados em blender.org/download/mirrors
+ARG BLENDER_VERSION=5.3.0
+ARG BLENDER_SERIES=5.3
+RUN set -e; F=blender-${BLENDER_VERSION}-linux-x64.tar.xz; \
+    for BASE in \
+      https://download.blender.org/release \
+      https://mirrors.ocf.berkeley.edu/blender/release \
+      https://ftp.halifax.rwth-aachen.de/blender/release ; do \
+      echo "Tentando $BASE"; \
+      if curl -fL --retry 3 --retry-delay 5 -o /tmp/$F "$BASE/Blender${BLENDER_SERIES}/$F"; then break; fi; \
+      rm -f /tmp/$F; \
+    done; \
+    test -s /tmp/$F; \
+    mkdir -p /opt/blender && tar -xJf /tmp/$F -C /opt/blender --strip-components=1 && rm /tmp/$F && \
     /opt/blender/blender --version
 
 RUN mkdir -p /usr/share/glvnd/egl_vendor.d && \
